@@ -1,0 +1,31 @@
+โค้ดที่ใช้ได้ RAW_DATA
+function doPost(e) {
+  // 🔒 ป้องกัน error กรณี no-cors
+  if (!e || !e.postData || !e.postData.contents) {
+    return ContentService
+      .createTextOutput("no data")
+      .setMimeType(ContentService.MimeType.TEXT);
+  }
+
+  const sheet = SpreadsheetApp
+    .openById("13fuNietMoOplQuaEstmSHCnx0BlkgL5k8C3c8TFsPl8")
+    .getSheetByName("RAW_DATA");
+
+  const data = JSON.parse(e.postData.contents);
+
+  sheet.appendRow([
+    data.userId || "",
+    data.date || "",
+    data.workMinutes || 0,
+    data.otMinutes || 0,
+    data.otPay || 0,
+    data.isHoliday || false,
+    data.timeIn || "",
+    data.timeOut || "",
+    new Date()
+  ]);
+
+  return ContentService
+    .createTextOutput("ok")
+    .setMimeType(ContentService.MimeType.TEXT);
+}
